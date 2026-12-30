@@ -21,3 +21,11 @@
 - **CI/CD & Tablet Verification (`3334d261`, `pid=4565`, `ZERO FATAL ERRORS`):**
   - `CI` run `47504759970` (`unit-tests`, `lint`) and `Build Signed Release APK` run `47504759918` (`f8e7222`) succeeded; `app-release.apk` (`14,463,488` bytes) signed via `D:\code\lenovo\calculatorm3-release.jks`.
   - Installed on `3334d261`, ART-compiled (`speed-profile`), verified keypad taps `7 × 8 =` (`90 frames`, `50th: 20ms`, `90th: 31ms`, `Slow UI thread: 13`, `Slow issue draw commands: 54`, down from `88` on baseline `v1.8.2`) and warm `1 + 2 =` (`50th: 19ms`, `90th: 21ms`, `Slow UI thread: 9`), `0` runtime errors.
+
+
+## [2026-12-30 20:22:00 IST] - Guard Missing Release Keystore Secrets in Build Workflow
+- **Action**: Fixed `Build Signed Release APK` failure (`run 51079348014`, `KeytoolException: Tag number over 30 is not supported`) caused by missing `KEYSTORE_BASE64`/`KEY_ALIAS`/`KEY_PASSWORD`/`STORE_PASSWORD` secrets on `mrdarksidetm/CalculatorM3`. Added an explicit presence check (and whitespace stripping before `base64 --decode`) with clean fallback to `testDebugUnitTest assembleDebug` when secrets are absent.
+- **Files Modified**:
+  - `.github/workflows/build.yml`
+  - `Version.md` (Appended)
+- **Status**: Fixed; pending remote CI verification. Add the 4 signing secrets on `mrdarksidetm/CalculatorM3` to re-enable signed `assembleRelease` artifacts.
